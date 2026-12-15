@@ -25,10 +25,11 @@ jobs:
           --self-contained false
           -p:PublishSingleFile=true
           -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=none
           -o publish
 
       - name: Zip
-        run: Compress-Archive -Path publish/* -DestinationPath GvasViewer-${{ github.event.release.tag_name }}-win-x64.zip
+        run: Compress-Archive -Path publish/*.exe -DestinationPath GvasViewer-${{ github.event.release.tag_name }}-win-x64.zip
 
       - name: Upload to Release
         env:
